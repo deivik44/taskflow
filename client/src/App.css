@@ -13,6 +13,8 @@ button { cursor:pointer; } .form button { background:var(--brand); color:#fff; b
 .list { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; }
 .list li { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card); border:1px solid var(--line); border-radius:10px; }
 .title { flex:1; } .done .title { text-decoration:line-through; color:var(--muted); }
+.title[role="button"] { cursor:text; }
+.title.edit { border:none; padding:0; background:transparent; text-decoration:none; color:inherit; }
 .tag { font-size:.8rem; padding:.15rem .5rem; border-radius:999px; border:1px solid var(--line); }
 .tag.high { color:var(--danger); border-color:var(--danger); } .due { font-size:.85rem; color:var(--muted); }
 .del { color:var(--danger); } .empty { color:var(--muted); }

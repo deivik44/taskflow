@@ -17,6 +17,8 @@ export default function App() {
   const [dueDate, setDueDate] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [editingId, setEditingId] = useState(null);
+  const [editTitle, setEditTitle] = useState('');
 
   const load = async () => {
     try {
@@ -47,6 +49,35 @@ export default function App() {
   const toggle = (t) =>
     run(() => request(`${API}/${t._id}`, { method: 'PUT', body: JSON.stringify({ status: t.status === 'done' ? 'todo' : 'done' }) }));
   const remove = (t) => run(() => request(`${API}/${t._id}`, { method: 'DELETE' }));
+
+  const startEdit = (t) => {
+    setEditingId(t._id);
+    setEditTitle(t.title);
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditTitle('');
+  };
+
+  const saveEdit = (t) => {
+    const newTitle = editTitle.trim();
+    // close first so blur-after-Enter doesn't double-save
+    setEditingId(null);
+    setEditTitle('');
+    if (!newTitle || newTitle === t.title) return;
+    run(() => request(`${API}/${t._id}`, { method: 'PUT', body: JSON.stringify({ title: newTitle }) }));
+  };
+
+  const onEditKeyDown = (e, t) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      saveEdit(t);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      cancelEdit();
+    }
+  };
 
   return (
     <main className="app">
@@ -81,7 +112,20 @@ export default function App() {
           {tasks.map((t) => (
             <li key={t._id} className={t.status === 'done' ? 'done' : ''}>
               <input type="checkbox" checked={t.status === 'done'} onChange={() => toggle(t)} aria-label={`Mark ${t.title} as done`} />
-              <span className="title">{t.title}</span>
+              {editingId === t._id ? (
+                <input
+                  className="title edit"
+                  value={editTitle}
+                  autoFocus
+                  maxLength={100}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  onBlur={() => saveEdit(t)}
+                  onKeyDown={(e) => onEditKeyDown(e, t)}
+                  aria-label="Task title"
+                />
+              ) : (
+                <span className="title" onClick={() => startEdit(t)} title="Click to rename" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startEdit(t); } }}>{t.title}</span>
+              )}
               <span className={`tag ${t.priority}`}>{t.priority}</span>
               {t.dueDate && <span className="due">Due {new Date(t.dueDate).toLocaleDateString()}</span>}
               <button className="del" onClick={() => remove(t)}>Delete</button>
