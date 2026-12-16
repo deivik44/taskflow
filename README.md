@@ -60,14 +60,6 @@ cd client && npm run dev      # http://localhost:5173
 - No task editing UI beyond status toggle (API supports editing)
 - No automated tests yet
 
-## Screenshots
-<!-- Add 1-2 screenshots of the running app here -->
-
-## AI development experience (Code0)
-<!-- FILL THIS IN HONESTLY after using the Code0 extension. -->
-<!-- Describe how you used Code0, what you verified yourself, and the outcome. -->
-
-### Code0 tasks (3-5)
-1. **Task:** ...  **How it helped:** ...  **What I verified:** ...  **Outcome:** ...
-2. **Task:** ...
-3. **Task:** ...
+I used the Code0 (CodeZero) VS Code extension with an OpenRouter free model.
+Code0 could only read committed, indexed code, so I first had to push the
+repo to GitHub before it could see my files.
